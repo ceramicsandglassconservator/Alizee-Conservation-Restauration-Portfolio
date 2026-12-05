@@ -156,6 +156,20 @@ footer{view-transition-name:foot}
 .xcard .when{font:400 1rem var(--display);color:var(--sub)}
 .xcard h4{font-size:1.6rem;color:var(--head);margin-top:.15rem;line-height:1.15}
 .xcard p{font-size:.88rem;color:var(--mute);margin-top:.3rem}
+/* carte cliquable : renvoie aux photos de l'expérience */
+.xcard.go{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.xcard.go:hover,.xcard.go:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px -14px rgba(60,30,45,.35)}
+.xcard.go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.xgo{margin-top:auto;padding-top:.7rem;font:400 .95rem var(--display);color:var(--head);border-bottom:2px solid var(--accent)}
+.xgo span{display:inline-block;transition:transform .25s}
+.xcard.go:hover .xgo span{transform:translateX(4px)}
+[data-exp]{scroll-margin-top:110px}
+.expbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1.2rem;padding:.6rem .7rem .6rem 1.1rem;border-radius:999px;background:var(--bg);border:2px solid var(--line);width:fit-content;max-width:100%}
+.expbar b{color:var(--head)}
+.expbar button{border:0;border-radius:999px;padding:.35rem .9rem;background:var(--accent);color:var(--onAccent);font:400 .95rem var(--display);cursor:pointer}
+[data-exp].flash{animation:expflash 1.6s ease-out}
+@keyframes expflash{0%,30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent);border-radius:24px}100%{box-shadow:0 0 0 6px transparent;border-radius:24px}}
+@media (prefers-reduced-motion:reduce){.xcard.go,.xgo span{transition:none}[data-exp].flash{animation:none}}
 .badge-now{display:inline-block;font:400 .8rem var(--display);padding:0 .6rem;border-radius:999px;background:var(--p-sage);color:#2E3A28;margin-left:.35rem;vertical-align:.1em}
 
 /* ---------- filtres ---------- */

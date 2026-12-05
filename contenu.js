@@ -107,7 +107,7 @@ const CV = {
     {
       date: { fr: 'Août – Décembre 2026', en: 'Aug – Dec 2026' },
       titre: { fr: 'Stage conservation-restauration', en: 'Conservation-restoration internship' },
-      lieu: 'Rijksmuseum · Amsterdam, Pays-Bas',
+      id: 'rijks', lieu: 'Rijksmuseum · Amsterdam, Pays-Bas',
       categorie: 'musee', enCours: true, image: 'img/rijks-marq-x0.jpg',
       missions: {
         fr: ['Restauration et recherche au sein de l’atelier de conservation céramique, pierre et verre', 'Analyses IRR et XRF d’objets de collection', 'Marquage des objets', 'Mise en place et pratique de traitements', 'Préparation d’objets pour des prêts à des expositions externes', 'Interventions de restauration dans les salles d’exposition permanente', 'Rédaction d’articles et de documentation de restauration'],
@@ -117,7 +117,7 @@ const CV = {
     {
       date: { fr: 'Juillet 2026', en: 'July 2026' },
       titre: { fr: 'Stage conservation-restauration de mosaïques', en: 'Mosaic conservation-restoration internship' },
-      lieu: 'Musée et site archéologique de Saint-Romain-en-Gal · France',
+      id: 'srg', lieu: 'Musée et site archéologique de Saint-Romain-en-Gal · France',
       categorie: 'musee', image: 'img/srg-chantier-1.jpg',
       missions: {
         fr: ['Support : habillage des chants de panneaux en résine époxy chargée, ponçage, sur la mosaïque de Bellérophon d’Autun (environ 100 m²)', 'Surface : réintégration de tesselles, joint de chaux teinté périphérique, nettoyage final', 'Manutention : installation de panneaux sur tréteaux, retournement', 'Copie d’une mosaïque antique (18 × 18 cm) : taille, dessin et pose des tesselles, support', 'Visites : centre CREAM (Vienne), collections permanentes, fouilles en cours'],
@@ -127,7 +127,7 @@ const CV = {
     {
       date: { fr: 'Septembre 2025 et juin 2026', en: 'Sept 2025 and June 2026' },
       titre: { fr: 'Stage restauration', en: 'Restoration internship' },
-      lieu: 'AMO Studio',
+      id: 'amo', lieu: 'AMO Studio',
       categorie: ['kintsugi', 'atelier'], image: 'img/k-celadon-a.jpg',
       missions: {
         fr: ['Formation au kintsugi : préparation des matériaux à base d’urushi, collage, comblement, finition métallique', 'Organisation et animation d’ateliers d’initiation au kintsugi pour des particuliers et un hôtel de luxe', 'Restauration d’objets en céramique pour des collectionneurs privés'],
@@ -137,7 +137,7 @@ const CV = {
     {
       date: { fr: 'Juin 2025', en: 'June 2025' },
       titre: { fr: 'Intervention in situ : statuaire en plâtre', en: 'On-site work: plaster statuary' },
-      lieu: 'Fondation Eugène Napoléon · chantier-école',
+      id: 'fondation', lieu: 'Fondation Eugène Napoléon · chantier-école',
       categorie: 'musee', image: 'img/statue-a.jpg',
       missions: {
         fr: ['Restauration de quatre statues religieuses en plâtre', 'Chantier de restauration collectif in situ', 'Étude préalable et rapport de restauration complet'],
@@ -147,7 +147,7 @@ const CV = {
     {
       date: { fr: 'Octobre – Décembre 2024', en: 'Oct – Dec 2024' },
       titre: { fr: 'Stage restauration de céramique', en: 'Ceramics restoration internship' },
-      lieu: 'Atelier Shan-Tse',
+      id: 'shantse', lieu: 'Atelier Shan-Tse',
       categorie: 'atelier', image: 'img/shantse-atelier.jpg',
       missions: {
         fr: ['Techniques de restauration de la porcelaine', 'Gestion complète d’un projet client, du diagnostic à la livraison', 'Respect du cahier des charges'],
@@ -157,7 +157,7 @@ const CV = {
     {
       date: { fr: 'Juin 2024', en: 'June 2024' },
       titre: { fr: 'Stage gestion des collections', en: 'Collections management internship' },
-      lieu: 'Musée Grand Curtius · Liège, Belgique',
+      id: 'curtius', lieu: 'Musée Grand Curtius · Liège, Belgique',
       categorie: 'musee', image: 'img/curtius-table.jpg',
       missions: {
         fr: ['Assistance à la conservatrice du département Arts décoratifs', 'Inventaire : description, localisation, photographie, saisie dans Flora', 'Manipulation et conditionnement d’objets', 'Gestion des réserves, archivage, recherches historiques'],
@@ -167,7 +167,7 @@ const CV = {
     {
       date: { fr: 'Juillet 2023', en: 'July 2023' },
       titre: { fr: 'Stage en restauration de céramique et verre', en: 'Ceramics and glass restoration internship' },
-      lieu: 'Atelier privé – Candice Carpentier · 94220, France',
+      id: 'carpentier', lieu: 'Atelier privé – Candice Carpentier · 94220, France',
       categorie: 'atelier', image: 'img/carpentier-atelier.jpg',
       missions: {
         fr: ['Travail précis et minutieux', 'Mise en œuvre de protocoles de conservation et de restauration', 'Respect du cahier des charges', 'Prise de responsabilités', 'Maîtrise de toutes les phases de la restauration (nettoyage, collage, comblements, retouches)'],
@@ -283,7 +283,7 @@ const SECTIONS = [
             blocs: [
               { type: 'experiences', categorie: 'atelier' },
               {
-                type: 'galerie', filtres: true,
+                type: 'galerie', filtres: true, experience: ['shantse', 'carpentier'],
                 titre: { fr: 'Réalisations', en: 'Work' },
                 intro: { fr: 'Glisse la poignée pour comparer l’avant et l’après. Clique sur la loupe pour voir le détail.', en: 'Drag the handle to compare before and after. Click the magnifier for details.' },
                 projets: [
@@ -291,114 +291,69 @@ const SECTIONS = [
                     titre: { fr: 'Taureau en terre cuite', en: 'Earthenware bull' },
                     materiau: 'Terre cuite', techniques: ['Collage'],
                     description: { fr: 'Cornes recollées sur un corps en terre cuite.', en: 'Horns glued back onto an earthenware body.' },
-                    avant: 'img/taureau-b.jpg', apres: 'img/taureau-a.jpg', ratio: 0.8
+                    avant: 'img/taureau-b.jpg', apres: 'img/taureau-a.jpg', ratio: 0.8, experience: 'carpentier'
                   },
                   {
                     titre: { fr: 'Chien en faïence stannifère', en: 'Tin-glazed earthenware dog' },
                     materiau: 'Faïence stannifère', techniques: ['Remontage', 'Collage', 'Comblement'],
                     description: { fr: 'Remontage de nombreux fragments et comblement de la lacune du corps.', en: 'Reassembly of many fragments and infill of the loss in the body.' },
-                    avant: 'img/chien-b.jpg', apres: 'img/chien-a.jpg', ratio: 0.8
+                    avant: 'img/chien-b.jpg', apres: 'img/chien-a.jpg', ratio: 0.8, experience: 'carpentier'
                   },
                   {
                     titre: { fr: 'Groupe en porcelaine', en: 'Porcelain figure group' },
                     materiau: 'Porcelaine', techniques: ['Collage'],
                     description: { fr: 'Intervention sur les mains du groupe.', en: 'Work on the hands of the group.' },
-                    avant: 'img/couple-b.jpg', apres: 'img/couple-a.jpg', ratio: 1,
+                    avant: 'img/couple-b.jpg', apres: 'img/couple-a.jpg', ratio: 1, experience: 'carpentier',
                     vues: ['img/couple-x0.jpg']
                   },
                   {
                     titre: { fr: 'Assiette en porcelaine', en: 'Porcelain plate' },
                     materiau: 'Porcelaine', techniques: ['Collage', 'Retouche'],
                     description: { fr: 'Collage du fragment et retouche des lacunes.', en: 'Fragment glued back and losses inpainted.' },
-                    avant: 'img/assiette-b.jpg', apres: 'img/assiette-a.jpg', ratio: 1
+                    avant: 'img/assiette-b.jpg', apres: 'img/assiette-a.jpg', ratio: 1, experience: 'shantse'
                   },
                   {
                     titre: { fr: 'Figure en grès et porcelaine', en: 'Stoneware and porcelain figure' },
                     materiau: 'Grès et porcelaine', techniques: ['Collage', 'Retouche'],
                     description: { fr: 'Remontage de la figure, de la main et du support en bois.', en: 'Reassembly of the figure, the hand and the wooden stand.' },
-                    avant: 'img/figure-b.jpg', apres: 'img/figure-a.jpg', ratio: 0.5,
+                    avant: 'img/figure-b.jpg', apres: 'img/figure-a.jpg', ratio: 0.5, experience: 'shantse',
                     vues: ['img/figure-x0.jpg', 'img/figure-x1.jpg', 'img/figure-x2.jpg']
                   },
                   {
                     titre: { fr: 'Support en bois : retouche', en: 'Wooden stand: inpainting' },
                     materiau: 'Grès et porcelaine', techniques: ['Retouche'],
                     description: { fr: 'Retouche de la volute du support.', en: 'Inpainting of the scroll on the stand.' },
-                    avant: 'img/volute-b.jpg', apres: 'img/volute-a.jpg', ratio: 0.8
+                    avant: 'img/volute-b.jpg', apres: 'img/volute-a.jpg', ratio: 0.8, experience: 'shantse'
                   },
                   {
                     titre: { fr: 'Buste en plâtre', en: 'Plaster bust' },
                     materiau: 'Plâtre', techniques: ['Collage', 'Comblement', 'Retouche'],
                     description: { fr: 'Buste fracturé : recollage des éclats, comblement et retouche.', en: 'Fractured bust: fragments glued back, infill and inpainting.' },
-                    avant: 'img/buste-b.jpg', apres: 'img/buste-a.jpg', ratio: 0.75,
+                    avant: 'img/buste-b.jpg', apres: 'img/buste-a.jpg', ratio: 0.75, experience: 'shantse',
                     vues: ['img/buste-x0.jpg', 'img/buste-x1.jpg']
-                  },
-                  {
-                    titre: { fr: 'Vase à décor doré', en: 'Gilt-decorated vase' },
-                    materiau: 'Faïence fine', techniques: ['Collage'],
-                    description: { fr: 'Vase brisé en plusieurs fragments, recollé.', en: 'Vase broken into several fragments, glued back.' },
-                    avant: 'img/vase-b.jpg', apres: 'img/vase-a.jpg', ratio: 1.5
-                  },
-                  {
-                    titre: { fr: 'Théière verte et or', en: 'Green and gold teapot' },
-                    materiau: 'Céramique', techniques: ['Collage'],
-                    description: { fr: 'Fragments du bord recollés.', en: 'Rim fragments glued back.' },
-                    avant: 'img/theiere-b.jpg', apres: 'img/theiere-a.jpg', ratio: 1,
-                    vues: ['img/theiere-x0.jpg']
-                  },
-                  {
-                    titre: { fr: 'Théière : nettoyage', en: 'Teapot: cleaning' },
-                    materiau: 'Céramique', techniques: ['Nettoyage'],
-                    description: { fr: 'Nettoyage au générateur de vapeur.', en: 'Steam cleaning.' },
-                    avant: 'img/theiere-net-b.jpg', apres: 'img/theiere-net-a.jpg', ratio: 1,
-                    vues: ['img/theiere-net-x0.jpg']
-                  },
-                  {
-                    titre: { fr: 'Assiette au dragon', en: 'Dragon plate' },
-                    materiau: 'Céramique', techniques: ['Collage'],
-                    description: { fr: 'Assiette brisée en de nombreux fragments, recollée.', en: 'Plate broken into many fragments, glued back.' },
-                    avant: 'img/dragon-b.jpg', apres: 'img/dragon-a.jpg', ratio: 1
                   },
                   {
                     titre: { fr: 'Coq en céramique', en: 'Ceramic rooster' },
                     materiau: 'Céramique', techniques: ['Remontage'],
                     description: { fr: 'Remontage d’un coq brisé en plusieurs morceaux.', en: 'Reassembly of a rooster broken into several pieces.' },
-                    avant: 'img/coq-b.jpg', apres: 'img/coq-a.jpg', ratio: 0.5,
+                    avant: 'img/coq-b.jpg', apres: 'img/coq-a.jpg', ratio: 0.5, experience: 'carpentier',
                     vues: ['img/coq-x0.jpg', 'img/coq-x1.jpg', 'img/coq-x2.jpg']
                   },
                   {
-                    titre: { fr: 'Soucoupe peinte', en: 'Painted saucer' },
-                    materiau: 'Céramique', techniques: ['Nettoyage'],
-                    description: { fr: 'Nettoyage avec un gel aqueux au pH élevé.', en: 'Cleaning with an alkaline aqueous gel.' },
-                    avant: 'img/soucoupe-b.jpg', apres: 'img/soucoupe-a.jpg', ratio: 1,
-                    vues: ['img/soucoupe-x0.jpg']
-                  },
-                  {
-                    titre: { fr: 'Pièce à décor sculpté', en: 'Sculpted decorative piece' },
+                    titre: { fr: 'Épi de faîtage', en: 'Roof finial' },
                     materiau: 'Céramique', techniques: ['Dérestauration'],
-                    description: { fr: 'Dérestauration d’une retouche par apport de solvant.', en: 'Retouch removal by applying solvent.' },
-                    avant: 'img/derest-b.jpg', apres: 'img/derest-a.jpg', ratio: 0.5,
+                    description: { fr: 'Restauration d’un épi de faîtage : dérestauration d’une retouche par apport de solvant.', en: 'Restoration of a roof finial: retouch removal by applying solvent.' },
+                    avant: 'img/derest-b.jpg', apres: 'img/derest-a.jpg', ratio: 0.5, experience: 'carpentier',
                     vues: ['img/derest-x0.jpg', 'img/derest-x1.jpg', 'img/derest-x2.jpg', 'img/derest-x3.jpg']
                   },
                   {
-                    titre: { fr: 'Fleur manquante', en: 'Missing flower' },
+                    titre: { fr: 'Épi de faîtage : fleur manquante', en: 'Roof finial: missing flower' },
                     materiau: 'Céramique', techniques: ['Comblement', 'Retouche'],
-                    description: { fr: 'Reconstitution d’un élément manquant par modelage et comblement : moulage en plâtre, puis retouche couleur.', en: 'Reconstruction of a missing element through modelling and infill: plaster cast, then colour inpainting.' },
-                    avant: 'img/fleur-b.jpg', apres: 'img/fleur-a.jpg', ratio: 0.5,
+                    description: { fr: 'Comblement amovible réalisé pour l’épi de faîtage : reconstitution de la fleur manquante par moulage en plâtre, puis retouche couleur.', en: 'Removable infill made for the roof finial: the missing flower reconstructed as a plaster cast, then colour inpainting.' },
+                    avant: 'img/fleur-b.jpg', apres: 'img/fleur-a.jpg', ratio: 0.5, experience: 'carpentier',
                     etiquettes: { fr: ['Moulage plâtre', 'Retouche couleur'], en: ['Plaster cast', 'Colour inpainting'] },
                     vues: ['img/fleur-x0.jpg', 'img/fleur-x1.jpg']
                   }
-                ]
-              },
-              {
-                type: 'etapes',
-                titre: { fr: 'Pas à pas : restauration du verre', en: 'Step by step: glass restoration' },
-                ratio: 0.6,
-                etapes: [
-                  { titre: { fr: 'Collage par infiltration', en: 'Infiltration bonding' }, texte: { fr: 'Les fragments sont recollés par infiltration.', en: 'The fragments are bonded by infiltration.' }, avant: 'img/proc-g0.jpg', apres: 'img/proc-g1.jpg' },
-                  { titre: { fr: 'Verre recollé', en: 'Rebonded glass' }, texte: { fr: 'Le verre recollé, avant comblement.', en: 'The rebonded glass, before filling.' }, image: 'img/proc-g2.jpg' },
-                  { titre: { fr: 'Moule en silicone', en: 'Silicone mould' }, texte: { fr: 'Coulage du moule fermé en silicone.', en: 'Casting of the closed silicone mould.' }, image: 'img/proc-g3.jpg' },
-                  { titre: { fr: 'Coulée de résine', en: 'Resin casting' }, texte: { fr: 'La résine est coulée par le haut du moule, puis polymérise.', en: 'The resin is poured from the top of the mould, then polymerizes.' }, image: 'img/proc-g4.jpg' },
-                  { titre: { fr: 'Comblement final', en: 'Final infill' }, texte: { fr: 'Le comblement est terminé.', en: 'The infill is complete.' }, image: 'img/proc-g5.jpg' }
                 ]
               }
             ]
@@ -410,7 +365,7 @@ const SECTIONS = [
             blocs: [
               { type: 'experiences', categorie: 'musee' },
               {
-                type: 'galerie',
+                type: 'galerie', experience: 'rijks',
                 titre: 'Rijksmuseum · Amsterdam',
                 sousTitre: { fr: 'Août – décembre 2026 · Stage conservation-restauration', en: 'Aug – Dec 2026 · Conservation-restoration internship' },
                 intro: { fr: 'Marquage des numéros d’inventaire sur les objets de collection. Glisse la poignée pour comparer avant et après, ou ouvre la fiche pour voir chaque photo en grand.', en: 'Marking inventory numbers on collection objects. Drag the handle to compare before and after, or open the card to see each photo full size.' },
@@ -428,7 +383,7 @@ const SECTIONS = [
                 ]
               },
               {
-                type: 'photos',
+                type: 'photos', experience: 'srg',
                 titre: { fr: 'Musée et site archéologique de Saint-Romain-en-Gal', en: 'Saint-Romain-en-Gal museum and archaeological site' },
                 sousTitre: { fr: 'Juillet 2026 · Chantier de fouille', en: 'July 2026 · Excavation site' },
                 intro: { fr: 'Travail sur chantier de fouille : dégagement de béton moderne pour les fouilles archéologiques du mausolée, aide au traitement de mosaïque in situ.', en: 'Work on an excavation site: removing modern concrete for the archaeological excavation of the mausoleum, assisting with in situ mosaic treatment.' },
@@ -438,7 +393,7 @@ const SECTIONS = [
                 ]
               },
               {
-                type: 'galerie',
+                type: 'galerie', experience: 'fondation',
                 titre: 'Fondation Eugène Napoléon',
                 intro: { fr: 'Chantier-école : restauration in situ de quatre statues religieuses en plâtre (nettoyage, comblement réversible, retouche).', en: 'Training site: on-site restoration of four religious plaster statues (cleaning, reversible infill, inpainting).' },
                 projets: [
@@ -483,7 +438,7 @@ const SECTIONS = [
                 ]
               },
               {
-                type: 'photos',
+                type: 'photos', experience: 'curtius',
                 titre: 'Musée Grand Curtius · Liège',
                 sousTitre: { fr: 'Juin 2024 · Stage gestion des collections', en: 'June 2024 · Collections management internship' },
                 intro: { fr: 'Assistance à la conservatrice du département Arts décoratifs : inventaire des collections (description, localisation, photographie, saisie dans Flora), manipulation et conditionnement des objets, gestion des réserves.', en: 'Assisting the decorative arts curator: collection inventory (description, location, photography, data entry in Flora), handling and packing objects, storage management.' },
@@ -523,7 +478,7 @@ const SECTIONS = [
             blocs: [
               { type: 'experiences', categorie: 'kintsugi' },
               {
-                type: 'etapes',
+                type: 'etapes', experience: 'amo',
                 titre: { fr: 'Pas à pas : restauration kintsugi', en: 'Step by step: kintsugi restoration' },
                 intro: { fr: 'La méthode illustrée par la restauration d’un vase coréen en céladon, de l’isolation des tranches à la finition à l’or. Choisis une étape pour voir l’image.', en: 'The method, illustrated by the restoration of a Korean celadon vase, from isolating the edges to the gold finish. Pick a step to see its image.' },
                 ratio: 0.75,
@@ -572,6 +527,66 @@ const SECTIONS = [
                     etiquettes: { fr: ['Collage', 'Comblement'], en: ['Gluing', 'Filling'] },
                     vues: ['img/k-vase-x0.jpg', 'img/k-vase-x1.jpg']
                   }
+                ]
+              }
+            ]
+          },
+
+          /* --- Onglet 5 : École (restaurations faites en formation à Condé) --- */
+          {
+            titre: { fr: 'École', en: 'School' },
+            blocs: [
+              {
+                type: 'galerie', filtres: true,
+                titre: { fr: 'Réalisations à l’école', en: 'Work at school' },
+                sousTitre: { fr: 'Condé · restaurations réalisées en formation', en: 'Condé · restorations carried out during training' },
+                intro: { fr: 'Glisse la poignée pour comparer l’avant et l’après. Clique sur la loupe pour voir le détail.', en: 'Drag the handle to compare before and after. Click the magnifier for details.' },
+                projets: [
+                  {
+                    titre: { fr: 'Vase à décor doré', en: 'Gilt-decorated vase' },
+                    materiau: 'Faïence fine', techniques: ['Collage'],
+                    description: { fr: 'Vase brisé en plusieurs fragments, recollé.', en: 'Vase broken into several fragments, glued back.' },
+                    avant: 'img/vase-b.jpg', apres: 'img/vase-a.jpg', ratio: 1.5
+                  },
+                  {
+                    titre: { fr: 'Théière verte et or', en: 'Green and gold teapot' },
+                    materiau: 'Céramique', techniques: ['Collage'],
+                    description: { fr: 'Fragments du bord recollés.', en: 'Rim fragments glued back.' },
+                    avant: 'img/theiere-b.jpg', apres: 'img/theiere-a.jpg', ratio: 1,
+                    vues: ['img/theiere-x0.jpg']
+                  },
+                  {
+                    titre: { fr: 'Théière : nettoyage', en: 'Teapot: cleaning' },
+                    materiau: 'Céramique', techniques: ['Nettoyage'],
+                    description: { fr: 'Nettoyage au générateur de vapeur.', en: 'Steam cleaning.' },
+                    avant: 'img/theiere-net-b.jpg', apres: 'img/theiere-net-a.jpg', ratio: 1,
+                    vues: ['img/theiere-net-x0.jpg']
+                  },
+                  {
+                    titre: { fr: 'Assiette au dragon', en: 'Dragon plate' },
+                    materiau: 'Céramique', techniques: ['Collage'],
+                    description: { fr: 'Assiette brisée en de nombreux fragments, recollée.', en: 'Plate broken into many fragments, glued back.' },
+                    avant: 'img/dragon-b.jpg', apres: 'img/dragon-a.jpg', ratio: 1
+                  },
+                  {
+                    titre: { fr: 'Assiette en porcelaine de Limoges', en: 'Limoges porcelain plate' },
+                    materiau: 'Porcelaine', techniques: ['Nettoyage'],
+                    description: { fr: 'Nettoyage avec un gel aqueux au pH élevé.', en: 'Cleaning with an alkaline aqueous gel.' },
+                    avant: 'img/soucoupe-b.jpg', apres: 'img/soucoupe-a.jpg', ratio: 1,
+                    vues: ['img/soucoupe-x0.jpg']
+                  }
+                ]
+              },
+              {
+                type: 'etapes',
+                titre: { fr: 'Pas à pas : restauration du verre', en: 'Step by step: glass restoration' },
+                ratio: 0.6,
+                etapes: [
+                  { titre: { fr: 'Collage par infiltration', en: 'Infiltration bonding' }, texte: { fr: 'Les fragments sont recollés par infiltration.', en: 'The fragments are bonded by infiltration.' }, avant: 'img/proc-g0.jpg', apres: 'img/proc-g1.jpg' },
+                  { titre: { fr: 'Verre recollé', en: 'Rebonded glass' }, texte: { fr: 'Le verre recollé, avant comblement.', en: 'The rebonded glass, before filling.' }, image: 'img/proc-g2.jpg' },
+                  { titre: { fr: 'Moule en silicone', en: 'Silicone mould' }, texte: { fr: 'Coulage du moule fermé en silicone.', en: 'Casting of the closed silicone mould.' }, image: 'img/proc-g3.jpg' },
+                  { titre: { fr: 'Coulée de résine', en: 'Resin casting' }, texte: { fr: 'La résine est coulée par le haut du moule, puis polymérise.', en: 'The resin is poured from the top of the mould, then polymerizes.' }, image: 'img/proc-g4.jpg' },
+                  { titre: { fr: 'Comblement final', en: 'Final infill' }, texte: { fr: 'Le comblement est terminé.', en: 'The infill is complete.' }, image: 'img/proc-g5.jpg' }
                 ]
               }
             ]

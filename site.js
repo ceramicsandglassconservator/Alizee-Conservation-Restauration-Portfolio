@@ -21,12 +21,12 @@ const UI = {
         prec: 'Précédent', suiv: 'Suivant', enCours: 'en cours', missions: 'Missions', copier: 'Copier l’adresse', copie: 'Adresse copiée',
         telecharger: 'Télécharger le CV (PDF)', memoire: 'Sujet de recherche de mémoire', formation: 'Formation',
         langues: 'Langues', logiciels: 'Logiciels', aucun: 'Aucune réalisation ne correspond à ce filtre.', hint: 'Clique sur le vase',
-        vase: 'Vase réparé au kintsugi', vues: 'vues', accueil: 'Accueil', hint3d: 'Clique pour rejouer · glisse pour tourner', comparer: 'Avant / après', fermer: 'Fermer', autre: 'EN' },
+        vase: 'Vase réparé au kintsugi', vues: 'vues', accueil: 'Accueil', hint3d: 'Clique pour rejouer · glisse pour tourner', comparer: 'Avant / après', fermer: 'Fermer', autre: 'EN', voirPhotos: 'Voir les photos', photosDe: 'Réalisations :', voirTout: 'Tout voir' },
   en: { avant: 'Before', apres: 'After', tout: 'All', technique: 'Technique', materiau: 'Material', detail: 'Details', agrandir: 'Enlarge',
         prec: 'Previous', suiv: 'Next', enCours: 'ongoing', missions: 'Duties', copier: 'Copy address', copie: 'Address copied',
         telecharger: 'Download CV (PDF)', memoire: 'Thesis research topic', formation: 'Education',
         langues: 'Languages', logiciels: 'Software', aucun: 'No work matches this filter.', hint: 'Click the vase',
-        vase: 'Vase repaired with kintsugi', vues: 'views', accueil: 'Home', hint3d: 'Click to replay · drag to turn', comparer: 'Before / after', fermer: 'Close', autre: 'FR' }
+        vase: 'Vase repaired with kintsugi', vues: 'views', accueil: 'Home', hint3d: 'Click to replay · drag to turn', comparer: 'Before / after', fermer: 'Close', autre: 'FR', voirPhotos: 'See the photos', photosDe: 'Work:', voirTout: 'Show all' }
 };
 const u = k => UI[lang][k];
 
@@ -74,6 +74,9 @@ const STATE = {}, BLOC = {};
 let n = 0;
 (function walk(blocs) { blocs.forEach(b => { b._id = 'b' + (n++); BLOC[b._id] = b; if (b.type === 'onglets') b.onglets.forEach(o => walk(o.blocs || [])); }); })(SECTIONS.flatMap(s => s.blocs || []));
 const S = (b, init) => STATE[b._id] || (STATE[b._id] = init);
+// expériences du CV qui ont au moins un bloc de photos (experience: '<id>' dans contenu.js)
+const expOf = p => [].concat(p.experience || []);
+const EXP_LINKED =new Set(Object.values(BLOC).flatMap(b => b.experience ? [].concat(b.experience) : []));
 
 /* ---------- éléments réutilisables ---------- */
 const tagColors = ['#C98793', 'var(--goldDeep)', '#7E9AAE', '#8FAA7E', '#B08AB5', '#D09A6A', '#6FA3A0'];
@@ -133,6 +136,13 @@ const BLOCS = {
       filters = `<div class="filters">${menu(u('technique'), 'tech', techs)}${menu(u('materiau'), 'mat', mats)}</div>`;
       list = list.filter(([p]) => (st.tech === 'all' || (p.techniques || []).includes(st.tech)) && (st.mat === 'all' || p.materiau === st.mat));
     }
+    // filtre « une seule expérience », posé par un clic sur une carte d'expérience (projets avec experience: '<id>')
+    let expBar = '';
+    if (st.exp && b.projets.some(p => expOf(p).includes(st.exp))) {
+      list = list.filter(([p]) => expOf(p).includes(st.exp));
+      const e = CV.experiences.find(x => x.id === st.exp);
+      expBar = `<div class="expbar"><span>${u('photosDe')} <b>${e ? tr(e.lieu) : st.exp}</b></span><button type="button" data-expclear="${b._id}">${u('voirTout')} <span aria-hidden="true">×</span></button></div>`;
+    }
     st.visible = list.map(([, i]) => i);
     const cards = list.map(([p, i], k) => {
       const nv = (p.vues || []).length;
@@ -140,7 +150,7 @@ const BLOCS = {
         <button class="open" type="button" data-open="${b._id}" data-p="${i}" aria-label="${u('agrandir')} : ${attr(tr(p.titre))}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></svg>${nv ? `+${nv}` : ''}</button>
         <h4>${tr(p.titre)}</h4>${p.materiau ? `<p class="meta">${word(p.materiau)}</p>` : ''}${tags(p.techniques)}</article>`;
     }).join('');
-    return head(b) + filters + (cards ? `<div class="grid">${cards}</div>` : `<p class="none">${u('aucun')}</p>`);
+    return head(b) + filters + expBar + (cards ? `<div class="grid">${cards}</div>` : `<p class="none">${u('aucun')}</p>`);
   },
 
   etapes(b) {
@@ -157,7 +167,10 @@ const BLOCS = {
 
   experiences(b) {
     const L = CV.experiences.filter(e => [].concat(e.categorie).includes(b.categorie));
-    return L.length ? `<div class="xcards">${L.map(e => `<div class="xcard"><span class="when">${tr(e.date)}${e.enCours ? `<em class="badge-now">${u('enCours')}</em>` : ''}</span><h4>${tr(e.titre)}</h4><p>${tr(e.lieu)}</p></div>`).join('')}</div>` : '';
+    // une carte devient un lien vers les photos de l'expérience quand un bloc porte experience: '<id>'
+    const linked = e => e.id && EXP_LINKED.has(e.id);
+    return L.length ? `<div class="xcards">${L.map(e => { const inner = `<span class="when">${tr(e.date)}${e.enCours ? `<em class="badge-now">${u('enCours')}</em>` : ''}</span><h4>${tr(e.titre)}</h4><p>${tr(e.lieu)}</p>`;
+      return linked(e) ? `<button class="xcard go" type="button" data-goto="${e.id}">${inner}<span class="xgo">${u('voirPhotos')} <span aria-hidden="true">→</span></span></button>` : `<div class="xcard">${inner}</div>`; }).join('')}</div>` : '';
   },
 
   memoire() { const m = CV.memoire; return `<div class="card mem big"><span class="when">${tr(m.date)}</span><h3 style="margin-top:.3rem">${tr(m.titre)}</h3>${paras(m.texte).map(p => `<p>${p}</p>`).join('')}</div>`; },
@@ -207,7 +220,23 @@ const BLOCS = {
 function bloc(b) {
   const f = BLOCS[b.type];
   if (!f) { console.warn('Type de bloc inconnu dans contenu.js :', b.type); return ''; }
-  return `<div class="bloc bloc-${b.type}${b.type === 'onglets' ? '' : ' rise'}" data-bloc="${b._id}">${f(b)}</div>`;
+  const exp = b.experience ? ` data-exp="${[].concat(b.experience).join(' ')}"` : '';
+  return `<div class="bloc bloc-${b.type}${b.type === 'onglets' ? '' : ' rise'}" data-bloc="${b._id}"${exp}>${f(b)}</div>`;
+}
+
+/* ---------- carte d'expérience → photos de cette expérience ----------
+   On préfère un bloc du même onglet ; sinon on ouvre l'onglet qui le contient (ex. AMO Studio → Kintsugi). */
+function gotoExperience(card) {
+  const id = card.dataset.goto, all = $$(`[data-exp~="${id}"]`), here = card.closest('.panel');
+  const target = all.find(el => el.closest('.panel') === here) || all[0]; if (!target) return;
+  // dans une galerie partagée entre plusieurs expériences, n'afficher que les objets de celle-ci
+  const b = BLOC[target.dataset.bloc];
+  if (b.type === 'galerie') { const st = S(b, { tech: 'all', mat: 'all' }), has = b.projets.some(p => expOf(p).includes(id));
+    if (has || st.exp) { st.exp = has ? id : null; st.tech = st.mat = 'all'; rerender(b._id); } }
+  const panel = target.closest('.panel');
+  if (panel && panel.hidden) { const [, bid, i] = panel.id.match(/^(.+)-p(\d+)$/); showTab(bid, +i); }
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
 }
 const rerender = id => { const el = $(`[data-bloc="${id}"]`); if (el) el.innerHTML = BLOCS[BLOC[id].type](BLOC[id]); };
 
@@ -305,6 +334,8 @@ document.addEventListener('click', e => {
     $$(`[data-step="${b._id}"]`).forEach((s, k) => s.setAttribute('aria-current', k === st.i)); return drawStage(b); }
   if ((x = t.closest('[data-sub]'))) { const b = BLOC[x.dataset.sub]; S(b, {}).j = +x.dataset.j; return drawStage(b); }
   if ((x = t.closest('[data-tab]'))) return showTab(x.dataset.tab, +x.dataset.i);
+  if ((x = t.closest('[data-goto]'))) return gotoExperience(x);
+  if ((x = t.closest('[data-expclear]'))) { STATE[x.dataset.expclear].exp = null; return rerender(x.dataset.expclear); }
   if (t.closest('#copy')) return copyMail();
   if (t.closest('#vase')) return playVase();
   if (t.closest('#links a')) { $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); }
