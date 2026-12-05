@@ -483,6 +483,26 @@ $('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggl
 addEventListener('resize', placeThumbs);
 document.fonts?.ready.then(() => { placeThumbs(); $$('[data-board]').forEach(drawThreads); });
 
+/* ---------- « œ » dans les polices décoratives ----------
+   Aruma n'a pas de glyphe œ / Œ : le navigateur le prendrait dans une autre police.
+   On le recompose avec le « o » et le « e » d'Aruma, rapprochés en ligature. */
+const OE_FONT = /Aruma/;
+function fixOE(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    /[œŒ]/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest('.oe') && OE_FONT.test(getComputedStyle(n.parentElement).fontFamily) ? 1 : 3 });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const f = document.createDocumentFragment();
+    n.nodeValue.split(/([œŒ])/).forEach(part => {
+      if (part === 'œ' || part === 'Œ') { const s = document.createElement('span'); s.className = 'oe'; s.textContent = part === 'œ' ? 'oe' : 'OE'; f.append(s); }
+      else if (part) f.append(part);
+    });
+    n.replaceWith(f);
+  });
+}
+fixOE(document.body);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 ? fixOE(n) : n.nodeType === 3 && n.parentElement && fixOE(n.parentElement)))).observe(document.body, { childList: true, subtree: true });
+
 /* ---------- fond : dégradé pastel + grain mat, peints une seule fois en image, posés en fond fixe ---------- */
 function paintGlass() {
   const W = 1600, H = Math.round(W * Math.min(2.2, Math.max(.5, innerHeight / innerWidth)));
