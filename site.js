@@ -156,7 +156,7 @@ const BLOCS = {
   },
 
   experiences(b) {
-    const L = CV.experiences.filter(e => e.categorie === b.categorie);
+    const L = CV.experiences.filter(e => [].concat(e.categorie).includes(b.categorie));
     return L.length ? `<div class="xcards">${L.map(e => `<div class="xcard"><span class="when">${tr(e.date)}${e.enCours ? `<em class="badge-now">${u('enCours')}</em>` : ''}</span><h4>${tr(e.titre)}</h4><p>${tr(e.lieu)}</p></div>`).join('')}</div>` : '';
   },
 
@@ -167,7 +167,7 @@ const BLOCS = {
     const cat = { musee: ['var(--skyDeep)', 'var(--p-sky)'], atelier: ['var(--roseDeep)', 'var(--p-rose)'], kintsugi: ['var(--goldDeep)', 'var(--p-cream)'] };
     const rot = [-2.5, 2, -1.4, 2.6, -2, 1.5], js = ['start', 'end', 'center', 'center'], m = CV.memoire;
     const card = (e, i) => {
-      const [pinc, pc] = cat[e.categorie] || ['var(--sageDeep)', 'var(--p-sage)'];
+      const [pinc, pc] = cat[[].concat(e.categorie)[0]] ||['var(--sageDeep)', 'var(--p-sage)'];
       return `<li class="pcard${e.enCours ? ' now' : ''}" style="--col:${i % 2 + 1};--row:${i + 1};--js:${js[i % 4]};--jsm:${i % 2 ? 'end' : 'start'};--rot:${rot[i % rot.length]}deg;--px:${i % 2 ? 24 : 76}%;--pinc:${pinc};--pc:${pc}">
         <span class="pin" aria-hidden="true"></span>
         <div class="ph">${e.image ? `<img src="${e.image}" alt="" loading="lazy" decoding="async"${fit(e)}>` : ''}</div>
@@ -347,7 +347,16 @@ function drawThreads(board) {
   // les .pin des cartes servent de repères ; les punaises visibles sont redessinées ici, au-dessus du fil
   const pins = $$('.pin', board), P = pins.map(p => { const r = p.getBoundingClientRect(); return [r.left + r.width / 2 - br.left, r.top + r.height / 2 - br.top]; });
   svgEl.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
-  let out = '', heads = '', defs = '';
+  let out = '', heads = '';
+  // punaise en métal argenté, vue de biais : pointe plantée en (0,0), tête vers le haut ; dégradés horizontaux = reflets du cylindre
+  const defs = `<linearGradient id="pmet" x1="0" x2="1"><stop offset="0" stop-color="#46484c"/><stop offset=".2" stop-color="#cfd1d4"/><stop offset=".36" stop-color="#ffffff"/><stop offset=".52" stop-color="#8d9095"/><stop offset=".62" stop-color="#5b5d62"/><stop offset=".82" stop-color="#dfe0e2"/><stop offset="1" stop-color="#55575b"/></linearGradient>
+    <linearGradient id="pcap" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".45" stop-color="#d4d6d9"/><stop offset="1" stop-color="#9a9da2"/></linearGradient>
+    <linearGradient id="pndl" x1="0" x2="1"><stop offset="0" stop-color="#6b6d71"/><stop offset=".5" stop-color="#e6e7e9"/><stop offset="1" stop-color="#77797d"/></linearGradient>
+    <filter id="pblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>`;
+  const pinShape = (fill, cap) => `<rect x="-.9" y="-8" width="1.8" height="8" fill="${fill || 'url(#pndl)'}"/>
+    <rect x="-9" y="-11" width="18" height="3.2" fill="${fill || 'url(#pmet)'}"/><ellipse cy="-7.8" rx="9" ry="3.3" fill="${fill || 'url(#pmet)'}"/><ellipse cy="-11" rx="9" ry="3.3" fill="${fill || 'url(#pcap)'}"/>
+    <polygon points="-4.2,-11 4.2,-11 3,-24 -3,-24" fill="${fill || 'url(#pmet)'}"/>
+    <rect x="-8" y="-27" width="16" height="3" fill="${fill || 'url(#pmet)'}"/><ellipse cy="-24" rx="8" ry="3" fill="${fill || 'url(#pmet)'}"/><ellipse cy="-27" rx="8" ry="3" fill="${fill || cap}"/>`;
   for (let i = 1; i < P.length; i++) {
     const [x1, y1] = P[i - 1], [x2, y2] = P[i], sag = Math.min(46, Math.hypot(x2 - x1, y2 - y1) * .14);
     const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2).toFixed(1)} ${(Math.max(y1, y2) + sag).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
@@ -355,8 +364,11 @@ function drawThreads(board) {
   }
   P.forEach(([x, y], i) => {
     const c = pins[i].closest('.pcard').style.getPropertyValue('--pinc'), now = pins[i].closest('.now');
-    defs += `<radialGradient id="pg${i}" cx=".34" cy=".3" r=".75"><stop offset=".09" stop-color="#fff"/><stop offset=".35" style="stop-color:${c}"/><stop offset="1" style="stop-color:color-mix(in srgb,${c} 60%,#1d1a22)"/></radialGradient>`;
-    heads += `<circle cx="${(x + 4).toFixed(1)}" cy="${(y + 7).toFixed(1)}" r="12" fill="rgba(40,30,40,.22)"/>${now ? `<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" style="stroke:${c}"/>` : ''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="url(#pg${i})"/>`;
+    const tilt = i % 2 ? -32 : 36, X = x.toFixed(1), Y = y.toFixed(1);
+    // ombre portée : la même silhouette, couchée vers le bas à droite et floutée
+    heads += `${now ? `<circle class="ring" cx="${X}" cy="${Y}" r="18" style="stroke:${c}"/>` : ''}
+      <g transform="translate(${X} ${Y}) rotate(128) scale(1.15 .68)" opacity=".3" filter="url(#pblur)">${pinShape('#2a2026')}</g>
+      <g transform="translate(${X} ${Y}) rotate(${tilt}) scale(1.35)">${pinShape(null, 'url(#pcap)')}</g>`;
   });
   svgEl.innerHTML = out;
   const headsEl = $('.heads', board); headsEl.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);

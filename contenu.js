@@ -89,7 +89,9 @@ const TRADUCTIONS = {
 
 /* ---------- Curriculum vitae ----------
    « categorie » sert à afficher les expériences dans les bons onglets :
-   'atelier', 'musee' ou 'kintsugi' (elle choisit aussi la couleur de la punaise).
+   'atelier', 'musee' ou 'kintsugi' (la première choisit aussi la couleur du repère « en cours »).
+   Pour qu'une expérience apparaisse dans plusieurs onglets : categorie: ['kintsugi', 'atelier']
+   (seule la carte de l'expérience est ajoutée ; les réalisations restent dans leur propre onglet).
    enCours: true ajoute le badge « en cours ».
    image: 'img/..' (facultatif) : la photo de la carte punaisée sur le tableau du CV.
    Les cartes sont reliées par le fil dans l'ordre de cette liste. */
@@ -126,7 +128,7 @@ const CV = {
       date: { fr: 'Septembre 2025 et juin 2026', en: 'Sept 2025 and June 2026' },
       titre: { fr: 'Stage restauration', en: 'Restoration internship' },
       lieu: 'AMO Studio',
-      categorie: 'kintsugi', image: 'img/k-celadon-a.jpg',
+      categorie: ['kintsugi', 'atelier'], image: 'img/k-celadon-a.jpg',
       missions: {
         fr: ['Formation au kintsugi : préparation des matériaux à base d’urushi, collage, comblement, finition métallique', 'Organisation et animation d’ateliers d’initiation au kintsugi pour des particuliers et un hôtel de luxe', 'Restauration d’objets en céramique pour des collectionneurs privés'],
         en: ['Kintsugi training: urushi-based materials, gluing, filling, metal finish', 'Organising and leading kintsugi introduction workshops for private clients and a luxury hotel', 'Restoration of ceramic objects for private collectors']
@@ -178,8 +180,8 @@ const CV = {
     date: { fr: 'Octobre 2025 – Octobre 2027', en: 'October 2025 – October 2027' },
     titre: { fr: 'Prêt œuvres de mémoire – Mobilier national', en: 'Loan works for the thesis – Mobilier national' },
     texte: {
-      fr: 'Conservation-restauration : restauration d’une paire de vases en porcelaine chinoise famille rose de l’époque Tongzhi (XIXe siècle), montés en bronze de style Louis XV.\n\nÉtude technique et scientifique : dans quelle mesure l’incorporation de charges dans des résines acryliques thermoformées permet-elle un procédé de comblement mieux adapté à la porcelaine ?',
-      en: 'Conservation-restoration: restoration of a pair of Chinese famille rose porcelain vases from the Tongzhi period (19th century), with Louis XV-style bronze mounts.\n\nTechnical and scientific study: to what extent does adding fillers to thermoformed acrylic resins allow an infilling process better suited to porcelain?'
+      fr: 'Conservation-restauration : restauration d’une paire de vases en porcelaine chinoise famille rose de l’époque Tongzhi (XIXe siècle), montés en laiton de style Louis XV.\n\nÉtude technique et scientifique : dans quelle mesure l’incorporation de charges dans des résines acryliques thermoformées permet-elle un procédé de comblement mieux adapté à la porcelaine ?',
+      en: 'Conservation-restoration: restoration of a pair of Chinese famille rose porcelain vases from the Tongzhi period (19th century), with Louis XV-style brass mounts.\n\nTechnical and scientific study: to what extent does adding fillers to thermoformed acrylic resins allow an infilling process better suited to porcelain?'
     }
   },
 
@@ -498,7 +500,20 @@ const SECTIONS = [
           {
             titre: { fr: 'Mémoire de recherche', en: 'Thesis research' },
             blocs: [
-              { type: 'memoire' }
+              { type: 'memoire' },
+              {
+                type: 'photos',
+                titre: { fr: 'Les œuvres du mémoire', en: 'The thesis works' },
+                sousTitre: { fr: 'Paire de vases en porcelaine famille rose, époque Tongzhi · Prêt du Mobilier national', en: 'Pair of famille rose porcelain vases, Tongzhi period · On loan from the Mobilier national' },
+                intro: {
+                  fr: 'Deux vases balustres de Canton, peints en miroir : chaque scène de l’un reprend celle de l’autre, inversée. Sur chaque vase, deux grandes réserves montrent des personnages dans des pavillons, l’une autour de la lecture, l’autre de la musique ; entre elles s’étendent des champs de pivoines, d’oiseaux et de papillons. Des frises de dragons autour d’une perle enflammée encadrent le haut et le bas, et des animaux en relief descendent le col. Les montures de style rocaille, en laiton (identifié par analyse XRF), cachent la lèvre et le pied : galerie ajourée, anses en feuilles d’acanthe, socle à coquille.',
+                  en: 'Two Canton baluster vases painted as mirror images: each scene on one repeats the other, reversed. On each vase, two large panels show figures in pavilions, one devoted to reading, the other to music; between them spread fields of peonies, birds and butterflies. Friezes of dragons around a flaming pearl frame the top and bottom, and relief animals climb down the neck. The rocaille mounts, in brass (identified by XRF analysis), conceal the lip and the foot: pierced gallery, acanthus-leaf handles, shell base.'
+                },
+                images: [
+                  { src: 'img/memoire-vase-1.webp', legende: { fr: 'GML 7748/001, monture de pied démontée', en: 'GML 7748/001, with its foot mount removed' } },
+                  { src: 'img/memoire-vase-2.webp', legende: { fr: 'GML 7748/002, avec ses montures', en: 'GML 7748/002, with its mounts' } }
+                ]
+              }
             ]
           },
 
